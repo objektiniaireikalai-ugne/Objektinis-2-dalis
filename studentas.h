@@ -7,7 +7,7 @@
 #include <iostream>
 #include <algorithm>
 
-class Studentas : public Zmogus {
+class Studentas : public zmogus {
 private:
     std::vector<int> nd_;
     int egzaminas_;
@@ -17,22 +17,22 @@ private:
     void skaiciuoti();
 
 public:
-    Studentas() : Zmogus(), egzaminas_(0), galutinis_vidurkis_(0.0), galutinis_mediana_(0.0) {}
-    Studentas(std::istream& is) : Zmogus(), egzaminas_(0), galutinis_vidurkis_(0.0), galutinis_mediana_(0.0) {
+    Studentas() : zmogus(), egzaminas_(0), galutinis_vidurkis_(0.0), galutinis_mediana_(0.0) {}
+    Studentas(std::istream& is) : zmogus(), egzaminas_(0), galutinis_vidurkis_(0.0), galutinis_mediana_(0.0) {
         readStudent(is);
     }
 
     Studentas(const std::string& v, const std::string& p, const std::vector<int>& pz, int e)
-        : Zmogus(v, p), nd_(pz), egzaminas_(e), galutinis_vidurkis_(0.0), galutinis_mediana_(0.0) {
+        : zmogus(v, p), nd_(pz), egzaminas_(e), galutinis_vidurkis_(0.0), galutinis_mediana_(0.0) {
         skaiciuoti();
     }
 
     Studentas(const Studentas& kitas)
-        : Zmogus(kitas), nd_(kitas.nd_), egzaminas_(kitas.egzaminas_),
+        : zmogus(kitas), nd_(kitas.nd_), egzaminas_(kitas.egzaminas_),
           galutinis_vidurkis_(kitas.galutinis_vidurkis_), galutinis_mediana_(kitas.galutinis_mediana_) {}
 
     Studentas(Studentas&& kitas) noexcept
-        : Zmogus(std::move(kitas)), nd_(std::move(kitas.nd_)),
+        : zmogus(std::move(kitas)), nd_(std::move(kitas.nd_)),
           egzaminas_(kitas.egzaminas_), galutinis_vidurkis_(kitas.galutinis_vidurkis_), galutinis_mediana_(kitas.galutinis_mediana_) {
         kitas.egzaminas_ = 0;
         kitas.galutinis_vidurkis_ = 0.0;
@@ -41,7 +41,7 @@ public:
 
     Studentas& operator=(const Studentas& kitas) {
         if (this != &kitas) {
-            Zmogus::operator=(kitas);
+            zmogus::operator=(kitas);
             nd_ = kitas.nd_;
             egzaminas_ = kitas.egzaminas_;
             galutinis_vidurkis_ = kitas.galutinis_vidurkis_;
@@ -52,7 +52,7 @@ public:
 
     Studentas& operator=(Studentas&& kitas) noexcept {
         if (this != &kitas) {
-            Zmogus::operator=(std::move(kitas));
+            zmogus::operator=(std::move(kitas));
             nd_ = std::move(kitas.nd_);
             egzaminas_ = kitas.egzaminas_;
             galutinis_vidurkis_ = kitas.galutinis_vidurkis_;
