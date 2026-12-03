@@ -399,6 +399,10 @@ Mūsų programa palaiko kelis skirtingus būdus, kaip dirbti su duomenimis, kas 
 **4. Išvedimas į failą:**
 <img width="206" height="158" alt="image" src="https://github.com/user-attachments/assets/526849e2-9a16-4e33-b447-cde6ead8ec68" />
 
+**2. Rule of Three (ir Rule of Five) metodų demonstracija:**
+
+<img width="420" height="259" alt="image" src="https://github.com/user-attachments/assets/533a57b6-7b59-4eec-8438-67cccfb0cfe0" />
+
 ## v1.5 – Paveldėjimas ir Abstrakčios klasės
 
 Šioje versijoje programa buvo papildyta paveldėjimu (Inheritance) ir abstrakčiomis klasėmis.
