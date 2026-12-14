@@ -20,15 +20,14 @@ Objektinio programavimo kurso darbas. Programa leidžia surinkti studentų namų
 
 Projektas naudoja **CMake (3.16 ar naujesnę versiją)** ir reikalauja **C++17** standarto kompiliatoriaus (GCC, Clang arba MSVC).
 
-Sukompiliuoti programą galima šiomis komandomis:
-
+### Kompiliavimas su CMake
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
 Paleidimas:
-- Windows: `.\build\programa.exe`
+- Windows: `.\build\programa.exe` (arba `.\build\Release\programa.exe`)
 - Linux / macOS: `./build/programa`
 
 **Windows aplinkos ypatumai:**
@@ -40,38 +39,72 @@ cmake -B build -G "MinGW Makefiles" -DCMAKE_CXX_COMPILER="C:/Program Files/CodeB
 ```
 - Jei paleidus programą pranešama apie trūkstamus `.dll` failus, nukopijuokite `libstdc++-6.dll`, `libgcc_s_seh-1.dll` ir `libwinpthread-1.dll` iš `C:\Program Files\CodeBlocks\MinGW\bin` katalogo į `build` aplanką.
    
+### Kompiliavimas su Code::Blocks
+
+1. Atidarykite projekto failą (`2-DALIS.cbp`).
+2. Viršuje pasirinkite **Release** konfigūraciją.
+3. Spauskite **Build → Rebuild** ir paleiskite programą (**F9**).
+
+### Dokumentacija (Doxygen)
+
+HTML dokumentacija jau sugeneruota ir įkelta į `docs/html/index.html`. Norint ją persigeneruoti iš naujo, terminale paleiskite:
+
+```cmd
+doxygen Doxyfile
+```
+
+### Unit testai
+
+Testai parašyti naudojant **doctest** framework'ą (`tests/doctest.h` ir `tests/testai.cpp`).
+
+Paleidimas per Code::Blocks:
+1. Pridėkite `tests/testai.cpp` į projektą.
+2. `main.cpp` failui laikinai nuimkite **Compile file** ir **Link file** varneles (Properties).
+3. Paspauskite **F9** – terminale išvysite testų rezultatus (`Status: SUCCESS!`).
+4. Baigę grąžinkite `main.cpp` varneles atgal, o `tests/testai.cpp` išjunkite iš kompiliavimo.
+
+
 ## Naudojimas
 
 Paleidus programą rodomas meniu:
 
 ```text
 ===== MENIU =====
-1 - Ivesti studentus
+1 - Ivesti studentus ranka
 2 - Generuoti faila
 3 - Generuoti visus 5 failus
-4 - Nuskaityti studentus is failo
+4 - Nuskaityti is failo
 5 - Padalinti i grupes
 6 - Isvesti grupes i failus
 7 - Spausdinti studentus i ekrana
 8 - Automatinis testavimas (5 failai)
+9 - Testuoti dalijimo strategijas
+10 - Demonstruoti Rule of Three
+11 - Demonstruoti abstrakcia klase
 0 - Baigti
 ```
 
-**1 – Įvesti studentus** – prašoma ranka įvesti vardą ir pavardę, po to vedami namų darbų pažymiai (įvedimas baigiamas įvedus `-1`), tada įvedamas egzamino pažymys. Programa tikrina, kad pažymys būtų intervale [1; 10].
+**1 – Įvesti studentus ranka** – prašoma pasirinkti konteinerį (`vector` arba `list`), įvesti vardą, pavardę, namų darbų pažymius (įvedimas baigiamas įvedus `-1`) ir egzamino pažymį. Programa tikrina, kad pažymys būtų intervale [1; 10].
 
 **2 – Generuoti failą** – sugeneruoja vieną failą su nurodytu studentų skaičiumi.
 
 **3 – Generuoti visus 5 failus** – automatiškai sugeneruoja 5 testavimo failus (nuo 1 000 iki 10 000 000 įrašų).
 
-**4 – Nuskaityti studentus iš failo** – nuskaito studentus iš nurodyto failo.
+**4 – Nuskaityti studentus iš failo** – nuskaito studentus iš nurodyto failo naudojant perdengtą `operator>>`.
 
-**5 – Padalinti į grupes** – surūšiuoja studentus ir padalina juos į „vargšiukus“ (< 5.0) ir „kietiakus“ (>= 5.0)
+**5 – Padalinti į grupes** – surūšiuoja studentus ir padalina juos į „vargšiukus“ (< 5.0) ir „kietiakus“ (>= 5.0).
 
-**6 – Išvesti į failus** – išsaugo abi grupes į atskirus failus.
+**6 – Išvesti į failus** – išsaugo abi grupes į atskirus failus (`vargsiukai.txt`, `kietiakai.txt`).
 
-**7 – Spausdinti į ekraną** – išveda studentus lentele.
+**7 – Spausdinti į ekraną** – išveda studentus lentele (galima pasirinkti vidurkį, medianą arba abu).
 
 **8 – Automatinis testavimas** – atlieka spartos matavimus su `std::vector` ir `std::list` konteineriais naudojant 5 failus.
+
+**9 – Testuoti dalijimo strategijas** – palygina 3 dalijimo strategijų veikimo laikus.
+
+**10 – Demonstruoti Rule of Three** – parodo kopijavimo, perkėlimo, priskyrimo ir destruktoriaus iškvietimus.
+
+**11 – Demonstruoti abstrakčią klasę** – parodo, kad `Zmogus` objekto sukurti negalima, bet veikia polimorfizmas per rodyklę.
 
 ## Duomenų failo formatas
 
@@ -420,8 +453,27 @@ Mūsų programa palaiko kelis skirtingus būdus, kaip dirbti su duomenimis, kas 
 
 **Paaiškinimas:** Nuotraukoje matosi, kad programa atpažįsta, jog `zmogus` yra abstrakti klasė, todėl objekto sukurti negalima. Tačiau naudojant bazinės klasės rodyklę (`zmogus* zmogus1 = new Studentas(...)`), programa sėkmingai sukuria išvestinės klasės objektą ir iškviečia būtent `Studentas` klasės realizuotą `spausdintiInfo()` metodą. Tai įrodo, kad paveldėjimas ir polimorfizmas veikia tinkamai.
 
+## v2.0 – Dokumentacija, Unit testai ir projekto paruošimas
 
+Šioje galutinėje versijoje projektas buvo paruoštas platinimui: sukurta Doxygen dokumentacija, parašyti unit testai, pridėtas `CMakeLists.txt` ir `.gitignore`, sutvarkyta repozitorija.
 
+### Doxygen dokumentacija
+Naudojant Doxygen įrankį sugeneruota HTML dokumentacija, aprašanti `Zmogus` ir `Studentas` klases, jų metodus bei funkcijas. Dokumentacija įkelta į repozitorijos aplanką [`docs/html`](docs/html/index.html).
 
+### Unit testai (doctest)
+Unit testams naudotas **doctest** C++ framework'as (`tests/doctest.h`). Testai patikrina:
+* Studento galutinio balo (vidurkio ir medianos) skaičiavimą.
+* Medianos skaičiavimą su nelyginiu pažymių kiekiu.
+* Rule of Three (kopijavimo konstruktorių ir priskyrimo operatorių).
+* Įvesties ir išvesties operatorius (`operator>>` ir `operator<<`).
+* Pagalbines `vidurkis()` ir `mediana()` funkcijas.
 
+**Testų rezultatas:**
+<img width="867" height="223" alt="d091e9be-c790-4192-8d82-7e2da3ef1202" src="https://github.com/user-attachments/assets/0ce170ee-6099-41b8-9b98-70f75712858e" />
 
+*(5 testų atvejai, 19 patikrinimų – visi sėkmingi, `Status: SUCCESS!`)*
+
+### Repozitorijos tvarka
+* Pridėtas `.gitignore` – į repozitoriją neįkeliami kompiliatoriaus ir IDE failai (`bin/`, `obj/`, `*.exe`, `*.o`, `*.layout`, `*.depend`).
+* Repozitorijoje yra tik šaltinio failai (`*.h`, `*.cpp`), `CMakeLists.txt`, `Doxyfile`, `README.md`, `docs/html` ir `tests/`.
+* Kompiliavimo, dokumentacijos generavimo ir naudojimosi instrukcijos pateiktos README viršuje esančiuose skyriuose.
