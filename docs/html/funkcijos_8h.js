@@ -1,0 +1,25 @@
+var funkcijos_8h =
+[
+    [ "GeneruotiFaila", "funkcijos_8h.html#a8863e7474c3c28176054b22b6f404874", null ],
+    [ "GeneruotiPazymi", "funkcijos_8h.html#a8932cda7871e910f11e17d439b926b01", null ],
+    [ "GeneruotiStudenta", "funkcijos_8h.html#a91682a956717ded34f3e2321be5800ea", null ],
+    [ "GeneruotiStudentus", "funkcijos_8h.html#acc294c8da70ef9671ebedef0127b4886", null ],
+    [ "IsvestiIFaila", "funkcijos_8h.html#a0742b0bfa95a055ed931e9d96d9045b6", null ],
+    [ "IsvestiIFaila", "funkcijos_8h.html#a88e8f0b92f714c422af48c43620608d5", null ],
+    [ "kategorijos", "funkcijos_8h.html#a4422006e850f5adc55815be821a2f1ca", null ],
+    [ "kategorijos", "funkcijos_8h.html#af600acdbb6f66c23945bd9a745a46f46", null ],
+    [ "mediana", "funkcijos_8h.html#a48b9ff15062b68857211657b6a9a4b46", null ],
+    [ "nuskaitymas", "funkcijos_8h.html#a3c4bf156f531754571e245fa4e664892", null ],
+    [ "nuskaitymas", "funkcijos_8h.html#a9f0ec1cfa1e49aa77b24e4a627e10ef1", null ],
+    [ "output", "funkcijos_8h.html#ad6add5aefaca4ba33913409cf7b4759e", null ],
+    [ "RusiuotiPagalBala", "funkcijos_8h.html#a1dbe4e0f1034ae6da2c316853bf4273d", null ],
+    [ "RusiuotiPagalPavarde", "funkcijos_8h.html#ab40b1009be702f12efbb71dc737330d9", null ],
+    [ "RusiuotiPagalVarda", "funkcijos_8h.html#a4b0656ee142a8f2744d2965ed4417639", null ],
+    [ "split_1_list", "funkcijos_8h.html#afa55804d11eaf9ccdf4ed0543844272d", null ],
+    [ "split_1_vector", "funkcijos_8h.html#aa34b48698de0426d0f6c879656d2252b", null ],
+    [ "split_2_list", "funkcijos_8h.html#a427774fa9cd810dc9cd7e4b0f5b5cff4", null ],
+    [ "split_2_vector", "funkcijos_8h.html#a7ee110e98b1bab58f56e0d58fc3561f9", null ],
+    [ "split_3_list", "funkcijos_8h.html#a24408ce2ead0fdc210dd1253f051a022", null ],
+    [ "split_3_vector", "funkcijos_8h.html#a8a481ac3b27f1780e54096a33840fae4", null ],
+    [ "vidurkis", "funkcijos_8h.html#a9ad03576cd371048f4e8dd7176a6dc24", null ]
+];
