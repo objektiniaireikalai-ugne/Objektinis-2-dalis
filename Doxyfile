@@ -1,0 +1,14 @@
+PROJECT_NAME           = "Studentu pazymiu skaiciavimo programa"
+PROJECT_BRIEF          = "Objektinio programavimo kursinis projektas v2.0"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = .
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_OUTPUT            = html
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
