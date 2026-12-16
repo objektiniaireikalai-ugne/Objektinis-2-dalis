@@ -9,12 +9,17 @@ Objektinio programavimo kurso darbas. Programa leidžia surinkti studentų namų
 
 ## Turinys
 
-- [Reikalavimai ir paleidimas](#reikalavimai-ir-paleidimas)
+- [Diegimas ir paleidimas](#diegimas-ir-paleidimas)
 - [Naudojimas](#naudojimas)
 - [Duomenų failo formatas](#duomenų-failo-formatas)
 - [Klaidų tikrinimas](#klaidų-tikrinimas)
 - [Versijos (releases)](#versijos-releases)
 - [Efektyvumo tyrimai](#efektyvumo-tyrimai)
+- [v1.0 – Dalijimo strategijų optimizavimas](#v10--dalijimo-strategijų-optimizavimas)
+- [v1.1 – Perėjimas nuo struktūros prie pilnavertės klasės](#v11--perėjimas-nuo-struktūros-prie-pilnavertės-klasės)
+- [v1.2 – Rule of Three ir Įvesties/Išvesties operatoriai](#v12--rule-of-three-ir-įvestiesišvesties-operatoriai)
+- [v1.5 – Paveldėjimas ir Abstrakčios klasės](#v15--paveldėjimas-ir-abstrakčios-klasės)
+- [v2.0 – Dokumentacija, Unit testai ir projekto paruošimas](#v20--dokumentacija-unit-testai-ir-projekto-paruošimas)
 
 ## Diegimas ir paleidimas
 
@@ -132,78 +137,26 @@ Programa apsaugota nuo neteisingo vartotojo įvedimo ir neegzistuojančių fail�
 
 ## Versijos (releases)
 
-Kiekviena versija turi atskirą žymą (tag) ir atskirą release'ą GitHub'e.
+Kiekviena versija turi atskirą žymą (tag), šaką ir release'ą GitHub'e.
 
-| Versija | Šaka | Trumpai |
-|---------|------|---------|
-| v.pradinė | v.pradinė | Duomenų įvedimas ranka, vidurkis ir mediana, rezultatų lentelė |
+| Versija | Šaka | Trumpas aprašymas |
+|---------|------|-------------------|
+| v.pradinė | v.pradinė | Duomenų įvedimas ranka arba generavimas, vidurkis ir mediana, rezultatų lentelė |
 | v0.1 | v0.1 | Skaitymas iš failo, rikiavimas, testavimo failų generavimas |
-| v0.2 | v0.2 | Kodo refactoring'as į failus, skirstymas į grupes, rūšiavimas pagal pasirinkimą, efektyvumo tyrimai|
-| v0.3 | v0.3 | `std::list` konteinerio palyginimas su `std::vector`, adreso išvedimas|
+| v0.2 | v0.2 | Kodo refactoring'as į failus, skirstymas į grupes, `std::mt19937`, automatinis testavimas |
+| v0.3 | v0.3 | `std::list` palyginimas su `std::vector`, adreso išvedimas |
+| v1.0 | v1.0 | Trijų dalijimo strategijų tyrimas ir optimizavimas, `std::partition`, Cache efektų analizė |
+| v1.1 | v1.1 | Perėjimas nuo `struct` prie pilnavertės `Studentas` klasės (Rule of Five, `std::istream`, be setterių), `-O1/-O2/-O3` analizė |
+| v1.2 | v1.2 | Rule of Three/Five demonstracija, perdengti `operator>>` ir `operator<<` |
+| v1.5 | v1.5 | Paveldėjimas: abstrakti bazinė klasė `Zmogus` ir išvestinė klasė `Studentas`, polimorfizmas |
+| v2.0 | v2.0 | Doxygen HTML dokumentacija, `doctest` unit testai, `CMakeLists.txt`, `.gitignore`, sutvarkyta repozitorija |
 
+### Trumpa senųjų versijų apžvalga (v.pradinė – v0.3)
 
-### v.pradinė
-
-Pirmoji veikianti programos versija. Duomenų įvedimas ranka, rezultatų skaičiavimas ir išvedimas į ekraną.
-
-**Funkcionalumas:**
-
-- Struktūra `studentas` (vardas, pavardė, `vector<int> paz`, egzaminas) ir `vector<studentas> grupe`.
-- Namų darbų pažymių skaičius nėra žinomas iš anksto – įvedimas baigiamas įvedus `-1`.
-- Galimybė atsitiktinai sugeneruoti tiek namų darbų, tiek egzamino pažymius (`rand()`).
-- Galutinio balo skaičiavimas pagal vidurkį (`vidurkis()`) ir pagal medianą (`mediana()`), rezultatas pateikiamas dviejų skaitmenų po kablelio tikslumu.
-- Rezultatų išvedimas sulygiuota lentele naudojant `<iomanip>` (`setw`, `left`, `right`, `fixed`, `setprecision`).
-- Įvesties klaidų tikrinimas (pvz.: pažymys ne intervale [1; 10]).
-- Funkcijos suskirstytos pagal atsakomybes: `IvestiStudenta()`, `GeneruotiStudenta()`, `output()`, `vidurkis()`, `mediana()`.
-
-**Apribojimai:**
-
-- Duomenis galima įvesti tik ranka arba sugeneruoti – failų skaitymo nėra.
-- Visas sąrašas visada išvedamas iš karto, todėl su dideliu kiekiu studentų išvestis tampa neperskaitoma.
-
-### v0.1
-
-**Kas nauja, palyginti su v.pradinė:**
-
-- **Duomenų skaitymas iš failo (`nuskaitymas()`):** vartotojas pats nurodo failo pavadinimą, tad programa nėra pririšta prie vieno konkretaus failo. Eilutė skaidoma per `istringstream`, paskutinis skaičius traktuojamas kaip egzaminas.
-- **Rikiavimas pagal pavardę** prieš išvedimą (`std::sort` su `rusiuoti()` funkcija).
-- **Testavimo failų generavimas (`GeneruotiFaila()`):** vartotojas nurodo failo pavadinimą ir studentų skaičių, programa sukuria failą su atsitiktiniais duomenimis pagal pateiktą formatą.
-- **Įvesties klaidų tikrinimas:** pridėti `cin.clear()` ir `cin.ignore()` apsaugai nuo neteisingo įvedimo (raidė vietoj skaičiaus). Programa rodo klaidų pranešimus ir prašo įvesti iš naujo – nenulūžta.
-- **Apsauga nuo dalybos iš nulio:** jei studentas neturi nė vieno namų darbų pažymio, `vidurkis()` ir `mediana()` grąžina 0, o galutinis balas skaičiuojamas tik iš egzamino.
-
-### v0.2
-
-**Kas nauja, palyginti su v0.1:**
-
-- **Kodo refactoring'as** – kodas išskaidytas į kelis failus pagal atsakomybes:
-  - `studentas.h` – struktūra `studentas`
-  - `funkcijos.h` – visų funkcijų deklaracijos
-  - `funkcijos.cpp` – visų funkcijų realizacijos
-  - `main.cpp` – pagrindinė programa su meniu
-- **Atsitiktinių skaičių generavimas perkeltas į `<random>` biblioteką** – naudojamas `std::mt19937` generatorius ir `std::uniform_int_distribution<>`. Tai modernesnis ir kokybiškesnis sprendimas už seną `rand()`.
-- **Skirstymas į dvi grupes** pagal galutinį balą:
-  - **vargšiukai** – galutinis balas < 5.0
-  - **kietiakai** – galutinis balas >= 5.0
-- **Rūšiavimas pagal naudotojo pasirinkimą** – trys variantai:
-  - pagal vardą (`RusiuotiPagalVarda`)
-  - pagal pavardę (`RusiuotiPagalPavarde`)
-  - pagal galutinį balą (`RusiuotiPagalBala`)
-- **Išvedimas į du atskirus failus** – `vargsiukai.txt` ir `kietiakiai.txt` (arba su testavimo priesaga).
-- **Automatinis testavimas** – programa sugeneruoja 5 skirtingo dydžio failus ir kiekvieną testuoja 3 kartus, pateikdama laikų vidurkį.
-- **Laiko matavimas** atliekamas kiekvienam etapui atskirai:
-  - failų generavimas
-  - nuskaitymas iš failo
-  - rūšiavimas
-  - dalijimas į dvi grupes
-  - vargšiukų išvedimas į failą
-  - kietiakų išvedimas į failą
-- **Efektyvumo tyrimai** atlikti su 5 failais (1 000 – 10 000 000 įrašų) ir aprašyti šio README skyriuje „Efektyvumo tyrimai".
-
-### v0.3
-
-- Pridėtas `std::list` konteinerio palyginimas su `std::vector`.
-- Realizuotas funkcijų perkrovimas (overloading) abiems konteineriams.
-- Rankinio įvedimo metu išvedamas objekto adresas atmintyje (`&A`).
+- **v.pradinė:** Pirmoji veikianti versija su `struct studentas`. Rankinis pažymių įvedimas (baigiamas `-1`), atsitiktinių skaičių generavimas su `rand()`, galutinio balo skaičiavimas pagal vidurkį ir medianą, išvestis lentele per `<iomanip>`, įvesties validacija `[1; 10]`.
+- **v0.1:** Pridėtas duomenų skaitymas iš failo (`istringstream`, paskutinis skaičius – egzaminas), rūšiavimas pagal pavardę, testavimo failų generavimas (`GeneruotiFaila`), apsauga nuo dalybos iš nulio ir neteisingo įvedimo (`cin.clear()`, `cin.ignore()`).
+- **v0.2:** Kodas išskaidytas į `studentas.h`, `funkcijos.h`, `funkcijos.cpp`, `main.cpp`. Atsitiktinių skaičių generavimas perkeltas į `<random>` (`std::mt19937`). Pridėtas skirstymas į vargšiukus (< 5.0) ir kietiakius (>= 5.0), rūšiavimas pagal vardą / pavardę / balą, išvedimas į du failus bei automatinis 5 failų testavimas su laiko matavimu.
+- **v0.3:** Pridėtas `std::list` konteinerio palyginimas su `std::vector`, funkcijų perkrovimas abiem konteineriams, objekto adreso atmintyje išvedimas (`&A`) rankinio įvedimo metu.
 
 ## Efektyvumo tyrimai
 
